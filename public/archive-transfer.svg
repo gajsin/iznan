@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 24">
+  <path id="rail" d="M1 12h60" pathLength="1" vector-effect="non-scaling-stroke"/>
+  <path id="tip" d="m55 6 6 6-6 6" vector-effect="non-scaling-stroke"/>
+</svg>

@@ -1,0 +1,266 @@
+@layer roles {
+  /* Display */
+  h1,
+  .t-display,
+  .hero-title {
+    font-family: var(--role-display-family);
+    font-size: var(--role-display-size);
+    line-height: var(--role-display-line);
+    font-weight: var(--role-display-weight);
+    letter-spacing: var(--role-display-tracking);
+    text-wrap: balance;
+  }
+
+  /* Heading */
+  h2,
+  .t-heading,
+  .method-title,
+  .ds-section-title {
+    font-family: var(--role-heading-family);
+    font-size: var(--role-heading-size);
+    line-height: var(--role-heading-line);
+    font-weight: var(--role-heading-weight);
+    letter-spacing: var(--role-heading-tracking);
+    text-wrap: balance;
+  }
+
+  /* Title */
+  h3,
+  .t-title,
+  .method-row-title,
+  .source-panel h2,
+  .summary-stat dd,
+  .ds-group-title,
+  .ds-spec-val {
+    font-family: var(--role-title-family);
+    font-size: var(--role-title-size);
+    line-height: var(--role-title-line);
+    font-weight: var(--role-title-weight);
+    letter-spacing: var(--role-title-tracking);
+    text-wrap: balance;
+  }
+
+  /* Lead & landing copy */
+  .t-lead,
+  .hero-subtitle,
+  .method-summary,
+  .ds-lead,
+  .ds-anchor-link {
+    font-family: var(--role-lead-family);
+    font-size: var(--role-lead-size);
+    line-height: var(--role-lead-line);
+    font-weight: var(--role-lead-weight);
+    letter-spacing: var(--role-lead-tracking);
+    text-wrap: pretty;
+  }
+
+  /* Body */
+  body,
+  .t-body,
+  .lang-matrix-item,
+  .coverage-note,
+  .cmd-input-row input {
+    font-family: var(--role-body-family);
+    font-size: var(--role-body-size);
+    line-height: var(--role-body-line);
+    font-weight: var(--role-body-weight);
+    letter-spacing: var(--role-body-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* UI controls */
+  input,
+  select,
+  button,
+  label,
+  summary,
+  .t-ui,
+  .archive-picker,
+  .hero-text-action,
+  .float-search-trigger,
+  .float-action-btn,
+  .saved-projects-search input,
+  .saved-projects-upload,
+  .saved-projects-empty,
+  .explorer-root-btn,
+  .explorer-group-btn,
+  .explorer-file-btn,
+  .entry-file-btn,
+  .coverage-group-summary,
+  .coverage-gap-btn,
+  .cmd-item,
+  .cmd-empty,
+  .ws-tab-btn,
+  .dock-btn,
+  .btn-inline,
+  .missing-page-link,
+  .preview-tab {
+    font-family: var(--role-ui-family);
+    font-size: var(--role-ui-size);
+    line-height: var(--role-ui-line);
+    font-weight: var(--role-ui-weight);
+    letter-spacing: var(--role-ui-tracking);
+  }
+
+  .lang-matrix-item {
+    font-weight: var(--weight-medium);
+  }
+
+  .t-navigation,
+  .header-nav-link,
+  .site-footer-link,
+  .site-footer-copy {
+    font-family: var(--role-navigation-family);
+    font-size: var(--role-navigation-size);
+    line-height: var(--role-navigation-line);
+    font-weight: var(--role-navigation-weight);
+    letter-spacing: var(--role-navigation-tracking);
+  }
+
+  .t-brand,
+  .brand-wordmark-text {
+    font-family: var(--role-brand-family);
+    font-size: var(--role-brand-size);
+    line-height: var(--role-brand-line);
+    font-weight: var(--role-brand-weight);
+    letter-spacing: var(--role-brand-tracking);
+  }
+
+  /* Labels & node names */
+  .t-label,
+  .flow-label,
+  .float-project-title,
+  .float-project-switch,
+  .preview-inspector-title,
+  .preview-stage-node,
+  .preview-tab-title,
+  .method-step-title,
+  .saved-projects-name,
+  .evidence-route-symbol,
+  .cmd-item-name,
+  .mobile-scope-path,
+  .ds-token-name,
+  .ds-swatch-title,
+  .ds-control-title,
+  .ds-space-title {
+    font-family: var(--role-label-family);
+    font-size: var(--role-label-size);
+    line-height: var(--role-label-line);
+    font-weight: var(--role-label-weight);
+    letter-spacing: var(--role-label-tracking);
+  }
+
+  .saved-projects-name,
+  .mobile-scope-path {
+    line-height: var(--role-ui-line);
+  }
+
+  /* Captions, badges, metadata */
+  .t-caption,
+  .hero-upload-hint,
+  .console-file .muted,
+  .preview-chrome-crumb,
+  .preview-canvas-hint,
+  .preview-node-role,
+  .preview-tab-desc,
+  .preview-range,
+  .preview-route,
+  .preview-route-tag,
+  .preview-code-path,
+  .method-step-body,
+  .method-proof-bar,
+  .saved-projects-meta,
+  .float-breadcrumbs,
+  .float-breadcrumbs .crumb-btn,
+  .float-breadcrumbs .crumb-current,
+  .float-legend,
+  .float-note,
+  .search-kbd,
+  .zoom-bar-value,
+  .flow-meta,
+  .flow .react-flow__edge-text,
+  .explorer-count,
+  .explorer-empty,
+  .metric-pill,
+  .count-pill,
+  .entry-file-count,
+  .summary-stat dt,
+  .evidence-subtitle,
+  .evidence-route,
+  .evidence-route-tag,
+  .evidence-route-file,
+  .code-path-badge,
+  .code-page-label,
+  .cmd-section-label,
+  .cmd-item-meta,
+  .cmd-item-badge,
+  .mobile-scope-bar,
+  .mobile-scope-up,
+  .mobile-selection-bar button,
+  .coverage-group-items,
+  .ds-role-meta,
+  .ds-swatch-note,
+  .ds-control-note,
+  .ds-spec-label,
+  .ds-table-head {
+    font-family: var(--role-caption-family);
+    font-size: var(--role-caption-size);
+    line-height: var(--role-caption-line);
+    font-weight: var(--role-caption-weight);
+    letter-spacing: var(--role-caption-tracking);
+  }
+
+  .ws-tab-btn.is-active,
+  .explorer-root-btn.is-active,
+  .explorer-group-btn.is-current-group,
+  .explorer-file-btn.is-active,
+  .btn-toggle[aria-pressed="true"],
+  .preview-tab.is-active .preview-tab-title,
+  .preview-edge-btn.is-selected .preview-edge-pill,
+  .preview-code-row.is-focus .preview-code-gutter,
+  .method-proof-line.is-focus .method-proof-num,
+  .code-row.is-evidence-focus .code-gutter {
+    font-weight: var(--weight-bold);
+  }
+
+  /* Code & monospace */
+  code,
+  .t-code,
+  .code-view,
+  .preview-code-table,
+  .preview-edge-pill,
+  .preview-route-path,
+  .method-proof-code {
+    font-family: var(--role-code-family);
+    font-size: var(--role-code-size);
+    line-height: var(--role-code-line);
+    font-weight: var(--role-code-weight);
+    letter-spacing: var(--role-code-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-line,
+  .preview-code-text,
+  .method-proof-line code {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .tok-comment {
+    font-style: italic;
+  }
+
+  .tok-keyword {
+    font-weight: var(--weight-semibold);
+  }
+
+  .tok-call {
+    font-weight: var(--weight-medium);
+  }
+}

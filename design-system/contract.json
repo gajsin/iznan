@@ -1,0 +1,2535 @@
+{
+  "layers": [
+    "base",
+    "xyflow",
+    "roles",
+    "controls",
+    "layout"
+  ],
+  "miniMap": {
+    "minNodes": 10
+  },
+  "routes": {
+    "app/layout.tsx": "Оболочка и тема всех страниц",
+    "app/page.tsx": "Загрузка и демонстрация карты",
+    "app/design-system/page.tsx": "Справочник самого приложения",
+    "app/projects/page.tsx": "Пустая карта и загрузка первого ZIP",
+    "app/projects/[projectId]/page.tsx": "Обзор, каталог и файл сохранённого снимка",
+    "app/not-found.tsx": "Отсутствующий маршрут или проект"
+  },
+  "roles": {
+    "shell": {
+      "name": "Шапка и оболочка",
+      "purpose": "Логотип возвращает на главную, ссылки и переключатель темы остаются различимы без рамок.",
+      "tokens": [
+        "paper",
+        "ink",
+        "muted",
+        "role-brand-size",
+        "role-navigation-size",
+        "control-brand-mark",
+        "layout-header-height"
+      ],
+      "rules": {
+        "noFrame": true
+      }
+    },
+    "prose": {
+      "name": "Текст и ссылки",
+      "purpose": "Типографика задаёт иерархию текста. Отдельная линия отличает ссылку внутри фразы.",
+      "tokens": [
+        "ink",
+        "muted",
+        "role-body-family",
+        "role-heading-size",
+        "role-display-size",
+        "line-strong",
+        "space-7"
+      ],
+      "rules": {
+        "noFrame": true
+      }
+    },
+    "action": {
+      "name": "Главное действие",
+      "purpose": "Контрастная заливка выделяет загрузку, тонкая 1px линия — вторичное действие.",
+      "tokens": [
+        "paper",
+        "ink",
+        "line-strong",
+        "radius-base",
+        "control-md"
+      ],
+      "rules": {
+        "radius": "radius-base"
+      }
+    },
+    "field": {
+      "name": "Поле",
+      "purpose": "Прямая нижняя линия показывает ввод и фокус. В открытом списке выбор выделяет нейтральная заливка.",
+      "tokens": [
+        "surface",
+        "ink",
+        "line-strong",
+        "surface-selected",
+        "select-chevron",
+        "control-stroke",
+        "role-ui-family"
+      ],
+      "rules": {
+        "noFrame": true
+      }
+    },
+    "status": {
+      "name": "Состояние и ошибка",
+      "purpose": "Текст объясняет ожидание, результат или причину ошибки. Цвет danger выделяет сообщение об ошибке.",
+      "tokens": [
+        "danger",
+        "muted",
+        "surface-muted",
+        "role-caption-family"
+      ],
+      "rules": {
+        "noFrame": true
+      }
+    },
+    "preview": {
+      "name": "Демонстрация",
+      "purpose": "Линия прогресса отмечает активный сценарий. Монохромный фрейм 1px показывает реальную карту и точную строку исходника.",
+      "tokens": [
+        "paper",
+        "surface",
+        "surface-muted",
+        "surface-selected",
+        "ink",
+        "muted",
+        "line",
+        "line-strong",
+        "radius-base",
+        "control-stroke",
+        "control-touch",
+        "layout-preview-height",
+        "layout-method-code-height",
+        "motion-base",
+        "motion-scene",
+        "motion-scene-short"
+      ],
+      "rules": {}
+    },
+    "swatch": {
+      "name": "Образец токена",
+      "purpose": "Плашка показывает значение из палитры. Подпись объясняет назначение и даёт точное значение.",
+      "tokens": [
+        "radius-base",
+        "role-caption-family",
+        "font-mono"
+      ],
+      "rules": {
+        "noFrame": true,
+        "radius": "radius-base"
+      }
+    },
+    "projects": {
+      "name": "Список проектов",
+      "purpose": "На карте список раскрывается под именем проекта в контуре 1px и обозначает текущий снимок.",
+      "tokens": [
+        "surface",
+        "ink",
+        "muted",
+        "line",
+        "space-2",
+        "space-3",
+        "shadow-md"
+      ],
+      "rules": {}
+    },
+    "rail": {
+      "name": "Инструменты карты",
+      "purpose": "Контур 1px отделяет плавающую панель инструментов от сетки. Видимая подпись и иконка обозначают действие, заливка отмечает открытую панель.",
+      "tokens": [
+        "control-md",
+        "control-icon",
+        "radius-base",
+        "line",
+        "muted",
+        "ink",
+        "surface-selected",
+        "space-2",
+        "space-3"
+      ],
+      "rules": {
+        "radius": "radius-base",
+        "minHeight": "control-md",
+        "icon": "control-icon"
+      }
+    },
+    "panel": {
+      "name": "Панели и поиск",
+      "purpose": "Поверхность с контуром 1px и мягкой тенью отделяет плавающие панели от холста. Линия соединяет шаги найденного пути.",
+      "tokens": [
+        "surface",
+        "surface-muted",
+        "surface-selected",
+        "line",
+        "line-strong",
+        "space-3",
+        "radius-base",
+        "shadow-md",
+        "backdrop"
+      ],
+      "rules": {}
+    },
+    "breadcrumb": {
+      "name": "Уровни карты",
+      "purpose": "Текст показывает выбранный уровень и предков. Полный путь раскрывает скрытые ступени.",
+      "tokens": [
+        "role-ui-family",
+        "ink",
+        "muted",
+        "space-2",
+        "radius-base",
+        "surface"
+      ],
+      "rules": {
+        "noFrame": true
+      }
+    },
+    "graph": {
+      "name": "Граф и камера",
+      "purpose": "Сетка обозначает холст на общем фоне страницы, монохромные узлы различаются иконкой и стилем контура (сплошной/пунктирный).",
+      "tokens": [
+        "paper",
+        "surface",
+        "surface-muted",
+        "surface-selected",
+        "ink",
+        "muted",
+        "line",
+        "line-strong",
+        "radius-base"
+      ],
+      "rules": {}
+    },
+    "code": {
+      "name": "Строка исходника",
+      "purpose": "Моноширинный текст и номера сохраняют связь с файлом. Выделение фокусной строки (черта на главной, акцентная колонка номеров на карте) и спокойная подсветка различают синтаксис.",
+      "tokens": [
+        "role-code-family",
+        "line",
+        "surface-muted",
+        "code-call",
+        "code-number",
+        "code-string",
+        "space-3",
+        "ink",
+        "muted"
+      ],
+      "rules": {
+        "noFrame": true,
+        "font": "role-code-family"
+      }
+    },
+    "tab": {
+      "name": "Вкладки на узком экране и в панелях",
+      "purpose": "Вкладки переключают содержимое панели. Активную вкладку отмечают подпись и нижняя линия. Прямой край сохраняет непрерывный стык.",
+      "tokens": [
+        "ink",
+        "line",
+        "muted",
+        "control-stroke",
+        "space-2"
+      ],
+      "rules": {
+        "noFrame": true
+      }
+    }
+  },
+  "renderers": {
+    "app/layout.tsx": {
+      "RootLayout": [
+        "shell"
+      ]
+    },
+    "app/page.tsx": {
+      "Page": [
+        "shell"
+      ]
+    },
+    "app/design-system/page.tsx": {
+      "DesignSystemPage": [
+        "action",
+        "panel",
+        "prose",
+        "shell",
+        "status",
+        "swatch",
+        "tab"
+      ]
+    },
+    "app/not-found.tsx": {
+      "NotFound": [
+        "graph",
+        "prose"
+      ]
+    },
+    "app/projects/page.tsx": {
+      "Page": [
+        "graph",
+        "prose",
+        "shell",
+        "status"
+      ]
+    },
+    "app/projects/[projectId]/page.tsx": {
+      "Page": [
+        "graph"
+      ]
+    },
+    "src/ui/architecture-map.tsx": {
+      "ArchitectureMap": [
+        "graph",
+        "panel",
+        "prose",
+        "rail",
+        "shell"
+      ],
+      "layoutArchitecture": [
+        "graph"
+      ],
+      "DiagramNodeBox": [
+        "graph"
+      ],
+      "DiagramEdge": [
+        "graph"
+      ]
+    },
+    "src/ui/choice-field.tsx": {
+      "ChoiceField": [
+        "field"
+      ]
+    },
+    "src/ui/archive-upload.tsx": {
+      "ProjectsHeaderButton": [
+        "shell",
+        "status"
+      ],
+      "ArchiveUpload": [
+        "action",
+        "field",
+        "preview",
+        "projects",
+        "prose",
+        "shell",
+        "status"
+      ]
+    },
+    "src/ui/brand-header.tsx": {
+      "IznanMark": [
+        "shell"
+      ],
+      "IznanLogo": [
+        "shell"
+      ],
+      "BrandHeader": [
+        "shell"
+      ],
+      "SiteFooter": [
+        "prose",
+        "shell"
+      ]
+    },
+    "src/ui/code-highlight.tsx": {
+      "HighlightedCodeLine": [
+        "code"
+      ]
+    },
+    "src/ui/ds-swatch.tsx": {
+      "DsSwatch": [
+        "prose",
+        "swatch"
+      ]
+    },
+    "src/ui/evidence-panel.tsx": {
+      "EvidencePanel": [
+        "action",
+        "code",
+        "panel",
+        "prose",
+        "shell",
+        "status"
+      ]
+    },
+    "src/ui/interactive-preview.tsx": {
+      "InteractivePreview": [
+        "code",
+        "preview",
+        "prose",
+        "shell",
+        "status"
+      ],
+      "PreviewGraph": [
+        "preview",
+        "shell",
+        "status"
+      ],
+      "PreviewInspector": [
+        "code",
+        "preview",
+        "prose"
+      ]
+    },
+    "src/ui/method-proof.tsx": {
+      "MethodProof": [
+        "code",
+        "preview",
+        "prose",
+        "status"
+      ]
+    },
+    "src/ui/project-list.tsx": {
+      "ProjectList": [
+        "preview",
+        "prose",
+        "shell"
+      ]
+    },
+    "src/ui/project-workspace.tsx": {
+      "renderGroup": [
+        "breadcrumb",
+        "panel",
+        "prose",
+        "status"
+      ],
+      "renderFullPath": [
+        "breadcrumb",
+        "panel",
+        "shell"
+      ],
+      "SavedWorkspace": [
+        "graph",
+        "prose",
+        "status"
+      ],
+      "ProjectWorkspace": [
+        "action",
+        "breadcrumb",
+        "code",
+        "field",
+        "graph",
+        "panel",
+        "projects",
+        "prose",
+        "rail",
+        "shell",
+        "status",
+        "tab"
+      ],
+      "TraceEndpoint": [
+        "field",
+        "prose",
+        "shell"
+      ],
+      "buildTraceOptions": [
+        "field"
+      ]
+    },
+    "src/ui/saved-project-list.tsx": {
+      "SavedProjectList": [
+        "field",
+        "projects",
+        "prose",
+        "shell"
+      ]
+    },
+    "src/ui/theme-button.tsx": {
+      "ThemeButton": [
+        "shell"
+      ]
+    },
+    "src/ui/ui-icon.tsx": {
+      "UiIcon": [
+        "shell"
+      ]
+    },
+    "src/ui/workspace-tools.tsx": {
+      "WorkspaceTool": [
+        "rail",
+        "status"
+      ]
+    },
+    "src/ui/zip-preparation.tsx": {
+      "ArchiveTree": [
+        "code",
+        "preview",
+        "prose"
+      ],
+      "ZipPreparation": [
+        "preview",
+        "prose"
+      ]
+    }
+  },
+  "selectors": {
+    "shell": [
+      "brand-link",
+      "brand-mark",
+      "brand-wordmark",
+      "brand-wordmark-text",
+      "canvas-topbar",
+      "canvas-workspace",
+      "empty-workspace",
+      "float-action-btn",
+      "float-actions",
+      "float-brand-link",
+      "float-identity",
+      "float-project-switch",
+      "float-project-title",
+      "header-actions",
+      "header-left",
+      "header-icon-action",
+      "header-nav",
+      "header-nav-link",
+      "is-brand",
+      "projects-entry",
+      "workspace-project-picker",
+      "is-desktop-hidden",
+      "is-mobile-hidden",
+      "landing-main",
+      "landing-page",
+      "nokey",
+      "section-container",
+      "site-header",
+      "site-header-inner",
+      "site-header-landing",
+      "skip-link",
+      "sr-only",
+      "stack",
+      "theme-toggle",
+      "theme-toggle-glyph",
+      "ui-icon"
+    ],
+    "prose": [
+      "ds-anchor-link",
+      "ds-anchor-nav",
+      "ds-group-title",
+      "ds-hero",
+      "ds-lead",
+      "ds-principles",
+      "ds-role-item",
+      "ds-role-list",
+      "ds-role-meta",
+      "ds-role-sample",
+      "ds-section",
+      "ds-section-head",
+      "ds-section-title",
+      "hero-band",
+      "hero-intro",
+      "hero-subtitle",
+      "hero-title",
+      "hero-upload-hint",
+      "lang-matrix",
+      "lang-matrix-item",
+      "method-bento",
+      "method-head",
+      "method-row-title",
+      "method-section",
+      "method-summary",
+      "method-title",
+      "missing-page",
+      "missing-page-link",
+      "mono",
+      "muted",
+      "site-footer",
+      "site-footer-copy",
+      "site-footer-inner",
+      "site-footer-left",
+      "site-footer-link",
+      "site-footer-links",
+      "site-footer-mark",
+      "site-footer-socials",
+      "t-body",
+      "t-brand",
+      "t-caption",
+      "t-code",
+      "t-display",
+      "t-heading",
+      "t-label",
+      "t-lead",
+      "t-navigation",
+      "t-title",
+      "t-ui",
+      "zip-bento",
+      "zip-caption",
+      "zip-rules",
+      "zip-rule",
+      "method-langs",
+      "method-langs-head",
+      "lang-groups",
+      "lang-group"
+    ],
+    "action": [
+      "archive-picker",
+      "archive-picker-filled",
+      "btn-inline",
+      "btn-toggle",
+      "console-actions",
+      "console-submit",
+      "hero-text-action",
+      "primary",
+      "upload-console"
+    ],
+    "field": [
+      "cmd-input-row",
+      "dropzone-input",
+      "saved-projects-search",
+      "trace-endpoint"
+    ],
+    "status": [
+      "console-file",
+      "count-pill",
+      "coverage-pills",
+      "error",
+      "is-active",
+      "is-ok",
+      "is-warn",
+      "metric-pill",
+      "scope-status",
+      "summary-delete-danger"
+    ],
+    "preview": [
+      "hero-demo",
+      "interactive-preview",
+      "is-connected",
+      "is-dragging",
+      "is-focus",
+      "is-neighbor",
+      "is-selected",
+      "preview-canvas-hint",
+      "preview-chrome",
+      "preview-compact-path",
+      "preview-compact-proof",
+      "preview-chrome-crumb",
+      "preview-chrome-left",
+      "preview-chrome-right",
+      "preview-code-header",
+      "preview-edge-btn",
+      "preview-edge-pill",
+      "preview-frame",
+      "preview-graph-scene",
+      "preview-inspector-panel",
+      "preview-inspector-title",
+      "preview-node-icon",
+      "preview-node-name",
+      "preview-node-role",
+      "preview-node-text",
+      "preview-pane",
+      "preview-pane-canvas",
+      "preview-pane-code",
+      "preview-range",
+      "preview-route",
+      "preview-route-row",
+      "preview-route-tag",
+      "preview-scenarios",
+      "preview-source-jump",
+      "preview-split",
+      "preview-stage",
+      "preview-stage-node",
+      "preview-stage-scroll",
+      "preview-svg",
+      "preview-svg-edge",
+      "preview-svg-path",
+      "preview-tab",
+      "zip-assembly",
+      "zip-rule-example",
+      "zip-figure",
+      "zip-files",
+      "zip-transfer",
+      "zip-transfer-rail",
+      "zip-transfer-tip",
+      "zip-tree",
+      "zip-tree-label",
+      "preview-tab-track",
+      "preview-tab-progress",
+      "preview-tab-title",
+      "preview-tab-desc",
+      "preview-chrome-brand",
+      "preview-chrome-badge",
+      "method-steps",
+      "method-step",
+      "method-step-icon",
+      "method-step-copy",
+      "method-step-title",
+      "method-step-body",
+      "method-step-track",
+      "method-step-progress",
+      "method-proof",
+      "method-proof-head",
+      "is-nested"
+    ],
+    "swatch": [
+      "ds-control-demo",
+      "ds-control-item",
+      "ds-control-note",
+      "ds-control-title",
+      "ds-controls-grid",
+      "ds-motion-item",
+      "ds-motion-list",
+      "ds-page",
+      "ds-palette-group",
+      "ds-radius-item",
+      "ds-radius-shape",
+      "ds-shell",
+      "ds-space-bar",
+      "ds-space-grid",
+      "ds-space-item",
+      "ds-space-title",
+      "ds-spec-label",
+      "ds-spec-strip",
+      "ds-spec-val",
+      "ds-static-control",
+      "ds-subblock",
+      "ds-swatch-btn",
+      "ds-swatch-fill",
+      "ds-swatch-grid",
+      "ds-swatch-note",
+      "ds-swatch-pair",
+      "ds-swatch-title",
+      "ds-table",
+      "ds-table-head",
+      "ds-table-wrap",
+      "ds-token-name",
+      "ds-token-value",
+      "ds-tone-grid",
+      "ds-tone-item",
+      "ds-tone-values",
+      "is-fluid",
+      "is-tone",
+      "is-wide"
+    ],
+    "projects": [
+      "workspace-projects",
+      "saved-projects-arrow",
+      "saved-projects-body",
+      "saved-projects-current",
+      "saved-projects-empty",
+      "saved-projects-icon",
+      "saved-projects-info",
+      "saved-projects-list",
+      "saved-projects-meta",
+      "saved-projects-name",
+      "saved-projects-row",
+      "saved-projects-upload"
+    ],
+    "rail": [
+      "canvas-tools",
+      "dock-btn",
+      "rail-btn",
+      "tool-hint"
+    ],
+    "panel": [
+      "cmd-backdrop",
+      "cmd-empty",
+      "cmd-item",
+      "cmd-item-badge",
+      "cmd-item-meta",
+      "cmd-item-name",
+      "cmd-list",
+      "cmd-palette",
+      "cmd-results",
+      "cmd-section-label",
+      "coverage-gap-btn",
+      "coverage-group",
+      "coverage-group-items",
+      "coverage-group-summary",
+      "coverage-list",
+      "coverage-note",
+      "drawer-body",
+      "drawer-close-btn",
+      "drawer-tool-title",
+      "drawer-top",
+      "entry-file-btn",
+      "entry-file-count",
+      "entry-file-list",
+      "entry-file-name",
+      "evidence-head",
+      "evidence-head-actions",
+      "evidence-route",
+      "evidence-route-file",
+      "evidence-route-row",
+      "evidence-route-symbol",
+      "evidence-route-tag",
+      "evidence-subtitle",
+      "evidence-title-group",
+      "explorer-count",
+      "explorer-empty",
+      "explorer-file-btn",
+      "explorer-file-name",
+      "explorer-files",
+      "explorer-group",
+      "explorer-group-btn",
+      "explorer-group-name",
+      "explorer-group-row",
+      "explorer-group-toggle",
+      "explorer-groups",
+      "explorer-root-btn",
+      "float-drawer",
+      "float-drawer-left",
+      "float-drawer-right",
+      "float-note",
+      "float-pill",
+      "float-search-trigger",
+      "is-current-group",
+      "panel",
+      "source-panel",
+      "summary-box",
+      "summary-langs",
+      "summary-metrics",
+      "summary-project-actions",
+      "summary-snapshot",
+      "summary-stat",
+      "trace-actions",
+      "trace-form",
+      "trace-step-btn",
+      "trace-steps",
+      "search-kbd",
+      "scope-path-list",
+      "summary-delete-confirm",
+      "summary-delete-actions"
+    ],
+    "breadcrumb": [
+      "crumb-btn",
+      "crumb-current",
+      "crumb-segment",
+      "crumb-sep",
+      "float-breadcrumbs",
+      "is-deep",
+      "mobile-scope-bar",
+      "mobile-scope-path",
+      "mobile-scope-up",
+      "mobile-selection-bar",
+      "mobile-selection-label",
+      "scope-parent-btn",
+      "scope-path"
+    ],
+    "graph": [
+      "canvas-bottom-dock",
+      "canvas-bottom-left",
+      "canvas-empty",
+      "canvas-flow",
+      "canvas-map-host",
+      "canvas-map-section",
+      "canvas-stage",
+      "canvas-zoom-bar",
+      "empty-map-state",
+      "float-legend",
+      "flow",
+      "flow-label",
+      "flow-meta",
+      "flow-node-box",
+      "flow-node-content",
+      "flow-node-icon",
+      "is-highlighted",
+      "is-inspected",
+      "legend-dot-item",
+      "legend-swatch-external",
+      "react-flow",
+      "react-flow__edge",
+      "react-flow__edge-path",
+      "react-flow__edge-text",
+      "react-flow__edge-textbg",
+      "react-flow__handle",
+      "react-flow__minimap",
+      "react-flow__node",
+      "react-flow__node-default",
+      "react-flow__pane",
+      "workspace",
+      "zoom-bar-btn",
+      "zoom-bar-sep",
+      "zoom-bar-value",
+      "zoom-fit-btn",
+      "zoom-map-btn"
+    ],
+    "code": [
+      "code-gutter",
+      "code-line",
+      "code-page-label",
+      "code-pager",
+      "code-path-badge",
+      "code-row",
+      "code-toolbar",
+      "code-view",
+      "code-view-wrap",
+      "is-evidence-focus",
+      "method-proof-bar",
+      "method-proof-code",
+      "method-proof-line",
+      "method-proof-num",
+      "preview-code-gutter",
+      "preview-code-path",
+      "preview-code-row",
+      "preview-code-table",
+      "preview-code-text",
+      "preview-compact-line",
+      "preview-route-path",
+      "source-path",
+      "tok-call",
+      "tok-comment",
+      "tok-keyword",
+      "tok-number",
+      "tok-string",
+      "tok-tag",
+      "zip-file"
+    ],
+    "tab": [
+      "canvas-mobile-bar",
+      "mobile-workspace-tabs",
+      "ws-tab-btn",
+      "ws-tabs",
+      "ws-tabs-3"
+    ]
+  },
+  "dynamicClasses": {},
+  "externalClasses": {
+    "scope": ".react-flow",
+    "prefixes": [
+      "react-flow__",
+      "xyflow__"
+    ],
+    "classes": [
+      "animated",
+      "arrow",
+      "arrowclosed",
+      "bottom",
+      "clickconnecting",
+      "connectable",
+      "connectableend",
+      "connectablestart",
+      "connectingfrom",
+      "connectingto",
+      "connectionindicator",
+      "dark",
+      "draggable",
+      "dragging",
+      "left",
+      "light",
+      "nodrag",
+      "nopan",
+      "nowheel",
+      "right",
+      "selectable",
+      "selected",
+      "selection",
+      "source",
+      "target",
+      "top",
+      "updating",
+      "valid"
+    ],
+    "purpose": "React Flow добавляет классы своих областей, состояния перетаскивания и связи. Собственные стили этих элементов указаны в каталоге."
+  },
+  "styles": {
+    "app/layers.css": {
+      "roles": [
+        "shell"
+      ],
+      "selectors": []
+    },
+    "app/styles/design-system.css": {
+      "layers": ["layout"],
+      "roles": [
+        "panel",
+        "prose",
+        "shell",
+        "swatch"
+      ],
+      "selectors": [
+        ".ds-shell",
+        ".ds-page",
+        ".ds-hero",
+        ".ds-lead",
+        ".ds-anchor-nav",
+        ".ds-anchor-link",
+        ".ds-anchor-link:hover",
+        ".ds-section",
+        ".ds-section-head",
+        ".ds-principles",
+        ".ds-principles li",
+        ".ds-palette-group",
+        ".ds-swatch-pair",
+        ".ds-swatch-grid",
+        ".ds-tone-grid",
+        ".ds-swatch-btn",
+        ".ds-swatch-btn:hover:not(:disabled)",
+        ".ds-swatch-fill",
+        ".ds-swatch-btn.is-wide .ds-swatch-fill",
+        ".ds-swatch-fill.is-tone",
+        ".ds-tone-item",
+        ".ds-tone-values",
+        "html[data-theme=\"light\"] .ds-tone-values[data-swatch-theme=\"light\"], html[data-theme=\"dark\"] .ds-tone-values[data-swatch-theme=\"dark\"]",
+        ".ds-static-control:disabled",
+        ".ds-swatch-btn:hover .ds-swatch-fill",
+        ".ds-swatch-title",
+        ".ds-tone-values .ds-swatch-btn:hover .ds-token-value",
+        ".ds-token-name",
+        ".ds-token-value",
+        ".ds-swatch-note",
+        ".ds-role-list",
+        ".ds-role-item",
+        ".ds-role-meta",
+        ".ds-role-sample",
+        ".ds-controls-grid",
+        ".ds-control-item",
+        ".ds-control-item > dd",
+        ".ds-control-title",
+        ".ds-control-demo",
+        ".ds-control-demo.stack",
+        ".ds-control-demo .float-pill",
+        ".ds-control-note",
+        ".ds-spec-strip",
+        ".ds-spec-strip > div",
+        ".ds-spec-strip dd",
+        ".ds-space-grid",
+        ".ds-space-item",
+        ".ds-space-bar",
+        ".ds-space-bar.is-fluid",
+        ".ds-space-title",
+        ".ds-subblock",
+        ".ds-radius-item",
+        ".ds-radius-shape",
+        ".ds-table-wrap",
+        ".ds-table",
+        ".ds-table th, .ds-table td",
+        ".ds-table th",
+        ".ds-motion-list",
+        ".ds-motion-item",
+        ".ds-swatch-grid",
+        ".ds-role-item, .ds-space-item",
+        ".ds-swatch-pair, .ds-swatch-grid, .ds-tone-grid, .ds-controls-grid",
+        ".ds-anchor-link, .ds-swatch-fill"
+      ]
+    },
+    "app/styles/landing.css": {
+      "layers": ["layout"],
+      "roles": [
+        "action",
+        "code",
+        "field",
+        "graph",
+        "preview",
+        "projects",
+        "prose",
+        "shell",
+        "status"
+      ],
+      "selectors": [
+        ".landing-page",
+        ".landing-main",
+        ".hero-band",
+        ".hero-intro",
+        ".hero-title",
+        ".hero-subtitle",
+        ".upload-console .hero-text-action",
+        ".projects-entry .error",
+        ".upload-console",
+        ".upload-console.is-dragging",
+        ".console-actions",
+        ".archive-picker",
+        ".archive-picker-filled",
+        ".archive-picker-filled:hover",
+        ".archive-picker:has(input:disabled)",
+        ".dropzone-input",
+        ".dropzone-input:disabled",
+        ".console-file",
+        ".console-file .muted",
+        ".hero-demo",
+        ".interactive-preview",
+        ".preview-scenarios",
+        ".preview-tab",
+        ".preview-tab:hover:not(:disabled)",
+        ".preview-tab.is-active",
+        ".preview-tab-track",
+        ".preview-tab-progress",
+        ".preview-tab-progress[data-static]",
+        ".preview-tab-title",
+        ".preview-tab-desc",
+        ".preview-frame",
+        ".preview-chrome",
+        ".preview-chrome-left",
+        ".preview-chrome-brand",
+        ".preview-chrome-brand .brand-mark",
+        ".preview-chrome-right",
+        ".preview-chrome-badge",
+        ".preview-chrome-badge .ui-icon",
+        ".preview-chrome-crumb",
+        ".preview-split",
+        ".preview-compact-proof",
+        ".preview-pane",
+        ".preview-pane-canvas",
+        ".preview-stage-scroll",
+        ".preview-stage",
+        ".preview-graph-scene",
+        ".preview-canvas-hint",
+        ".preview-source-jump",
+        ".preview-source-jump .ui-icon",
+        ".preview-svg",
+        ".preview-svg-edge",
+        ".preview-svg-edge.is-active",
+        ".preview-svg-path[data-tracing]",
+        ".preview-edge-btn",
+        ".preview-edge-btn:hover",
+        ".preview-edge-pill",
+        ".preview-edge-btn:hover .preview-edge-pill, .preview-edge-btn.is-connected .preview-edge-pill",
+        ".preview-edge-btn.is-selected .preview-edge-pill",
+        ".preview-stage-node",
+        ".preview-stage-node:hover:not(:disabled), .preview-stage-node.is-neighbor",
+        ".preview-stage-node.is-selected",
+        ".preview-node-text",
+        ".preview-node-name",
+        ".preview-node-role",
+        ".preview-node-icon",
+        ".preview-stage-node.is-selected .preview-node-icon",
+        ".preview-node-icon .ui-icon",
+        ".preview-pane-code",
+        ".preview-inspector-panel",
+        ".preview-code-header",
+        ".preview-inspector-title",
+        ".preview-range",
+        ".preview-route",
+        ".preview-route-row",
+        ".preview-route-tag",
+        ".preview-route-path",
+        ".preview-code-path",
+        ".preview-code-table",
+        ".preview-code-row",
+        ".preview-code-row.is-focus",
+        ".preview-code-gutter",
+        ".preview-code-row.is-focus .preview-code-gutter",
+        ".preview-code-text",
+        ".method-section",
+        ".method-head",
+        ".method-title",
+        ".method-summary",
+        ".method-bento",
+        ".method-steps",
+        ".method-step",
+        ".method-step:hover:not(:disabled)",
+        ".method-step.is-active",
+        ".method-step-icon",
+        ".method-step.is-active .method-step-icon",
+        ".method-step-icon .ui-icon",
+        ".method-step-copy",
+        ".method-step-title",
+        ".method-step-body",
+        ".method-step-track",
+        ".method-step-progress",
+        ".method-step-progress[data-static]",
+        ".method-proof",
+        ".method-proof-head",
+        ".method-row-title",
+        ".method-proof-bar",
+        ".method-proof-code",
+        ".method-proof-line",
+        ".method-proof-line.is-focus",
+        ".method-proof-num",
+        ".method-proof-line.is-focus .method-proof-num",
+        ".method-proof-line code",
+        ".method-langs",
+        ".method-langs-head",
+        ".lang-groups",
+        ".lang-group",
+        ".lang-matrix",
+        ".lang-matrix-item",
+        ".zip-bento",
+        ".zip-rules",
+        ".zip-rule",
+        ".zip-rule p",
+        ".zip-figure",
+        ".zip-assembly",
+        ".zip-tree",
+        ".zip-tree-label",
+        ".zip-files",
+        ".zip-file, .zip-rule-example",
+        ".zip-file.is-nested",
+        ".zip-file code, .zip-rule-example code",
+        ".zip-tree-label .ui-icon, .zip-file .ui-icon, .zip-rule-example .ui-icon",
+        ".zip-file[data-zip-anchor], .zip-rule-example",
+        ".zip-files[data-zip-side=\"archive\"] .zip-file",
+        ".zip-figure[data-revealed] .zip-files[data-zip-side=\"archive\"] .zip-file",
+        ".zip-figure[data-revealed] .zip-files[data-zip-side=\"archive\"] .zip-file:nth-child(1)",
+        ".zip-figure[data-revealed] .zip-files[data-zip-side=\"archive\"] .zip-file:nth-child(2)",
+        ".zip-figure[data-revealed] .zip-files[data-zip-side=\"archive\"] .zip-file:nth-child(3)",
+        ".zip-figure[data-revealed] .zip-files[data-zip-side=\"archive\"] .zip-file:nth-child(4)",
+        ".zip-figure[data-revealed] .zip-files[data-zip-side=\"archive\"] .zip-file:nth-child(5)",
+        ".zip-transfer",
+        ".zip-transfer-rail",
+        ".zip-transfer-tip",
+        ".zip-figure[data-revealed] .zip-transfer-rail",
+        ".zip-figure[data-revealed] .zip-transfer-tip",
+        ".zip-caption",
+        ".saved-projects-search",
+        ".saved-projects-search:focus-within",
+        ".saved-projects-search .ui-icon",
+        ".saved-projects-search input",
+        ".saved-projects-body",
+        ".saved-projects-list",
+        ".saved-projects-row",
+        ".saved-projects-list li + li",
+        "a.saved-projects-row:hover",
+        ".saved-projects-icon",
+        ".saved-projects-icon .ui-icon, .saved-projects-arrow .ui-icon, .saved-projects-upload .ui-icon",
+        ".saved-projects-info",
+        ".saved-projects-name",
+        ".saved-projects-meta, .saved-projects-current",
+        ".saved-projects-arrow",
+        ".saved-projects-arrow .ui-icon",
+        ".saved-projects-row:hover .saved-projects-arrow",
+        ".saved-projects-row:hover .saved-projects-arrow .ui-icon",
+        ".saved-projects-empty",
+        ".saved-projects-upload",
+        ".saved-projects-upload:hover:not(:disabled)",
+        ".workspace",
+        ".missing-page",
+        ".missing-page-link",
+        ".missing-page-link .ui-icon",
+        ".preview-split, .method-bento, .zip-rules",
+        ".preview-split",
+        ".method-steps, .method-proof",
+        ".method-proof-code",
+        ".hero-intro, .method-section .section-container",
+        ".preview-chrome, .preview-code-header",
+        ".preview-compact-path",
+        ".preview-compact-line",
+        ".preview-node-name, .preview-node-role",
+        ".preview-edge-btn .preview-edge-pill",
+        ".preview-edge-btn[data-axis=\"horizontal\"]",
+        ".preview-edge-btn[data-axis=\"mid-horizontal\"], .preview-edge-btn[data-axis=\"lower-horizontal\"]",
+        ".preview-edge-btn[data-axis=\"vertical\"]",
+        ".lang-groups, .zip-assembly",
+        ".method-proof-head, .method-langs",
+        ".preview-tab-progress, .method-step-progress",
+        ".zip-files[data-zip-side=\"archive\"] .zip-file, .zip-transfer-tip",
+        ".zip-transfer-rail",
+        ".upload-console, .archive-picker, .preview-tab, .preview-svg-edge, .preview-edge-pill, .preview-stage-node, .method-step, .saved-projects-row, .saved-projects-arrow .ui-icon"
+      ]
+    },
+    "app/styles/workspace.css": {
+      "layers": ["layout"],
+      "roles": [
+        "action",
+        "breadcrumb",
+        "code",
+        "field",
+        "graph",
+        "panel",
+        "projects",
+        "rail",
+        "shell",
+        "status",
+        "tab"
+      ],
+      "selectors": [
+        ".canvas-workspace",
+        ".canvas-stage, .canvas-map-host, .canvas-map-section",
+        ".scope-status:not(:empty)",
+        ".flow, .empty-map-state",
+        ".canvas-flow",
+        ".canvas-empty",
+        ".empty-map-state",
+        ".flow .react-flow",
+        ".flow .react-flow__pane:not([class~=\"dragging\"], [class~=\"selection\"])::before",
+        ".flow .react-flow__handle",
+        ".flow .react-flow__node-default",
+        ".flow .react-flow__node-default:has(.flow-node-box[data-tone=\"group\"])",
+        ".flow .react-flow__node-default:has(.flow-node-box[data-kind=\"external\"])",
+        ".flow .react-flow__node-default:has(.flow-node-box[data-active])",
+        ".flow .react-flow__node, .flow .react-flow__edge",
+        ".flow .react-flow__node:has(.flow-node-box[data-hover-dimmed]), .flow .react-flow__edge:not(.is-inspected):has(> g[data-hover-dimmed])",
+        ".flow .react-flow__edge:focus-visible .react-flow__edge-path",
+        ".flow-node-box",
+        ".flow-node-content",
+        ".flow-label, .flow-meta",
+        ".flow-meta",
+        ".flow-node-icon",
+        ".flow-node-box[data-kind=\"external\"]:not([data-active]) .flow-node-icon",
+        ".flow-node-icon .ui-icon",
+        ".flow-node-box[data-active] .flow-node-icon",
+        ".flow .react-flow__edge-textbg",
+        ".flow .react-flow__edge.is-inspected .react-flow__edge-textbg",
+        ".flow .react-flow__edge.is-inspected .react-flow__edge-text",
+        ".flow .react-flow__minimap",
+        ".canvas-workspace[data-inspector-open=\"true\"] .react-flow__minimap",
+        ".flow .react-flow__minimap svg",
+        ".canvas-topbar",
+        ".canvas-workspace.empty-workspace",
+        ".empty-workspace .canvas-topbar",
+        ".empty-workspace .upload-console",
+        ".empty-workspace .canvas-empty",
+        ".empty-workspace .canvas-empty > .stack",
+        ".float-identity, .float-actions",
+        ".canvas-tools",
+        ".float-identity",
+        ".workspace-project-picker",
+        ".workspace-projects:not([hidden])",
+        ".workspace-projects .saved-projects-body",
+        ".workspace-projects .upload-console",
+        ".workspace-projects .console-actions",
+        ".float-brand-link",
+        ".float-brand-link:hover",
+        ".float-project-title",
+        ".float-project-switch",
+        ".float-project-switch span",
+        ".float-project-switch[aria-expanded=true] .ui-icon",
+        ".float-project-switch .ui-icon, .scope-path .ui-icon",
+        ".float-breadcrumbs",
+        ".crumb-btn",
+        ".crumb-btn:hover:not(:disabled)",
+        ".scope-parent-btn",
+        ".crumb-current",
+        ".crumb-sep",
+        ".crumb-segment",
+        ".float-breadcrumbs .crumb-btn",
+        ".scope-path",
+        ".float-breadcrumbs .scope-path",
+        ".float-breadcrumbs .scope-path summary",
+        ".scope-path summary",
+        ".scope-path summary:hover",
+        ".scope-path[open] summary .ui-icon",
+        ".scope-path-list",
+        ".scope-path-list .crumb-btn, .scope-path-list span",
+        ".float-actions",
+        ".float-search-trigger",
+        ".float-search-trigger:hover:not(:disabled)",
+        ".float-search-trigger .ui-icon, .float-action-btn .ui-icon",
+        ".search-kbd",
+        ".float-action-btn",
+        ".float-action-btn:hover:not(:disabled, .is-active)",
+        ".float-actions .theme-toggle",
+        ".float-actions .theme-toggle:hover:not(:disabled)",
+        ".tool-hint",
+        ":is(.zoom-map-btn, .zoom-fit-btn):focus-visible .tool-hint",
+        ":is(.zoom-map-btn, .zoom-fit-btn):hover .tool-hint",
+        ".float-drawer",
+        ".float-drawer-left",
+        ".float-drawer-right",
+        ".float-drawer-right .source-panel",
+        ".float-drawer.is-desktop-hidden",
+        ".drawer-top",
+        ".drawer-tool-title",
+        ".float-drawer-left .ws-tabs",
+        ".drawer-body",
+        ".explorer-root-btn",
+        ".explorer-root-btn:hover:not(:disabled)",
+        ".explorer-root-btn.is-active",
+        ".explorer-groups, .explorer-files, .entry-file-list",
+        ".explorer-groups > li, .explorer-files > li, .entry-file-list > li",
+        ".explorer-group",
+        ".explorer-group-row",
+        ".explorer-group-toggle",
+        ".explorer-group-toggle .ui-icon",
+        ".explorer-group-toggle[aria-expanded=\"true\"] .ui-icon",
+        ".explorer-group-toggle:hover:not(:disabled)",
+        ".explorer-group-btn",
+        ".explorer-group-btn:hover:not(:disabled)",
+        ".explorer-group-btn.is-current-group",
+        ".explorer-group-name, .explorer-file-name, .entry-file-name, .mobile-selection-label",
+        ".explorer-files",
+        ".explorer-files.is-deep",
+        ".explorer-empty",
+        ".explorer-file-btn",
+        ".explorer-file-btn:hover:not(:disabled)",
+        ".explorer-file-btn.is-active",
+        ".explorer-count",
+        ".coverage-list",
+        ".coverage-list > *",
+        ".coverage-group",
+        ".coverage-group + .coverage-group",
+        ".coverage-group-summary",
+        ".coverage-group-summary > span:first-child",
+        ".coverage-group-summary .ui-icon",
+        ".coverage-group[open] .coverage-group-summary .ui-icon",
+        ".coverage-group-items",
+        ".coverage-gap-btn",
+        ".coverage-gap-btn:hover:not(:disabled), .entry-file-btn:hover:not(:disabled)",
+        ".trace-form",
+        ".trace-endpoint",
+        ".trace-endpoint legend",
+        ".trace-actions",
+        ".trace-steps",
+        ".trace-step-btn",
+        ".trace-step-btn::before",
+        ".trace-step-btn[aria-current=\"step\"]::before",
+        ".source-path",
+        ".source-panel > * + *",
+        ".source-panel h2",
+        ".evidence-head",
+        ".evidence-title-group",
+        ".evidence-subtitle",
+        ".evidence-head-actions",
+        ".evidence-route",
+        ".evidence-route-row",
+        ".evidence-route-tag",
+        ".evidence-route-symbol",
+        ".evidence-route-file",
+        ".code-toolbar",
+        ".code-path-badge",
+        ".code-view",
+        ".code-row",
+        ".code-row:hover",
+        ".code-row.is-evidence-focus",
+        ".code-row.is-evidence-focus .code-gutter",
+        ".code-gutter",
+        ".code-line",
+        ".code-view-wrap .code-line",
+        ".code-pager",
+        ".summary-box",
+        ".summary-project-actions",
+        ".summary-delete-danger",
+        ".summary-delete-confirm",
+        ".summary-delete-actions",
+        ".summary-metrics",
+        ".summary-stat",
+        ".summary-stat dt",
+        ".summary-stat dd",
+        ".summary-snapshot",
+        ".summary-snapshot dd",
+        ".summary-langs",
+        ".entry-file-btn",
+        ".entry-file-count",
+        ".canvas-bottom-left",
+        ".canvas-bottom-left > *",
+        ".float-legend",
+        ".legend-dot-item",
+        ".legend-dot-item .ui-icon",
+        ".legend-swatch-external",
+        ".float-note",
+        ".canvas-bottom-dock",
+        ".dock-btn",
+        ".dock-btn:hover:not(:disabled, [aria-pressed=\"true\"])",
+        ".dock-btn.is-brand",
+        ".dock-btn.is-brand:hover:not(:disabled)",
+        ".canvas-zoom-bar",
+        ".zoom-bar-btn",
+        ".zoom-bar-btn .ui-icon",
+        ".zoom-map-btn, .zoom-fit-btn",
+        ":is(.zoom-map-btn, .zoom-fit-btn) .tool-hint",
+        ".zoom-map-btn",
+        ".zoom-map-btn .tool-hint",
+        ".zoom-bar-btn:hover:not(:disabled, [aria-pressed=\"true\"])",
+        ".zoom-bar-sep",
+        ".zoom-bar-value",
+        ".cmd-backdrop",
+        ".cmd-palette",
+        ".cmd-input-row",
+        ".cmd-input-row:focus-within",
+        ".cmd-input-row > .ui-icon",
+        ".cmd-input-row input",
+        ".cmd-input-row input::-webkit-search-cancel-button",
+        ".cmd-results",
+        ".cmd-empty",
+        ".cmd-section-label",
+        ".cmd-list",
+        ".cmd-item",
+        ".cmd-item:hover:not(.is-highlighted)",
+        ".cmd-item.is-highlighted .cmd-item-meta",
+        ".cmd-item-name",
+        ".cmd-item-meta",
+        ".cmd-item-badge",
+        ".canvas-mobile-bar, .mobile-selection-bar",
+        ".canvas-workspace[data-mobile-pane=\"map\"]",
+        ".float-breadcrumbs, button.float-action-btn:not([data-download]), .search-kbd, .canvas-tools, .drawer-tool-title, .float-legend",
+        ".float-search-trigger, .float-action-btn[data-download]",
+        ".canvas-mobile-bar",
+        ".mobile-workspace-tabs",
+        ".mobile-workspace-tabs .ws-tab-btn",
+        ".mobile-scope-bar",
+        ".mobile-scope-path",
+        ".mobile-scope-up",
+        ".mobile-scope-bar .scope-path-list",
+        ".mobile-selection-bar",
+        ".mobile-selection-bar button",
+        ".canvas-stage",
+        ".canvas-bottom-left, .canvas-bottom-dock",
+        ".canvas-map-section:has(.canvas-bottom-dock) .canvas-bottom-left",
+        ".float-drawer.is-mobile-hidden, .canvas-stage.is-mobile-hidden",
+        ".float-drawer .drawer-close-btn",
+        ".float-drawer-right .code-view",
+        ".explorer-group-btn, .explorer-file-btn, .entry-file-btn, .trace-step-btn",
+        ".float-action-btn[data-download]",
+        ".float-action-btn[data-download] span",
+        ".float-brand-link, .float-action-btn, .flow .react-flow__minimap, .flow .react-flow__node, .flow .react-flow__edge"
+      ]
+    },
+    "design-system/controls.css": {
+      "layers": ["base", "controls"],
+      "unlayered": [
+        "html[data-theme-reveal] *, html[data-theme-reveal] *::before, html[data-theme-reveal] *::after",
+        "html[data-theme-reveal]::view-transition-old(root), html[data-theme-reveal]::view-transition-new(root)",
+        "html[data-theme-reveal]::view-transition-old(root)",
+        "html[data-theme-reveal]::view-transition-new(root)"
+      ],
+      "roles": [
+        "action",
+        "code",
+        "field",
+        "graph",
+        "panel",
+        "preview",
+        "prose",
+        "rail",
+        "shell",
+        "status",
+        "tab"
+      ],
+      "selectors": [
+        "html[data-theme-reveal] *, html[data-theme-reveal] *::before, html[data-theme-reveal] *::after",
+        "html[data-theme-reveal]::view-transition-old(root), html[data-theme-reveal]::view-transition-new(root)",
+        "html[data-theme-reveal]::view-transition-old(root)",
+        "html[data-theme-reveal]::view-transition-new(root)",
+        ".preview-pane-canvas, .flow, .empty-map-state",
+        "*",
+        "html",
+        "body",
+        "::selection",
+        "h1, h2, h3, p",
+        "a",
+        "a:hover",
+        "summary",
+        "summary + *",
+        "label :is(input, select)",
+        "label input",
+        "button",
+        "input, select",
+        "::placeholder",
+        "select",
+        "select::picker-icon",
+        "input:focus, select:focus",
+        "select, select::picker(select)",
+        "select > button",
+        "selectedcontent",
+        "select:open::picker-icon",
+        "select::picker(select)",
+        "option",
+        "option:is(:hover, :focus, :checked)",
+        "input[type=\"file\"]",
+        "button",
+        "button:hover:not(:disabled)",
+        "button:disabled, button[aria-disabled=\"true\"]",
+        ":focus-visible",
+        ":where(a, button, summary, [tabindex]):focus-visible",
+        ":where(a, button, summary, [tabindex]):focus-visible::after, .archive-picker:has(.dropzone-input:focus-visible)::after",
+        "[hidden]",
+        ".sr-only",
+        ".skip-link",
+        ".skip-link:focus",
+        ".muted",
+        ".error",
+        ".stack",
+        ".stack > *",
+        ".panel",
+        ".ui-icon",
+        ".section-container, .site-header-inner",
+        ".site-header",
+        ".site-header-landing",
+        ".site-header-inner",
+        ".header-left, .header-actions, .brand-link",
+        ".header-left",
+        ".header-nav",
+        ".header-nav-link",
+        ".header-nav-link:hover",
+        ".header-actions",
+        "html:has(.site-header-landing .header-nav)",
+        ".site-header-inner:has(.header-nav)",
+        ".brand-link",
+        ".brand-wordmark",
+        ".brand-mark",
+        "button.primary, .archive-picker",
+        "button.primary:hover:not(:disabled), .archive-picker:hover:not(.archive-picker-filled, :has(input:disabled))",
+        "button.header-icon-action",
+        ".header-icon-action:hover:not(:disabled, [aria-disabled=\"true\"])",
+        ".theme-toggle",
+        ".theme-toggle-glyph",
+        ".btn-inline",
+        ".btn-inline:hover:not(:disabled, [aria-pressed=\"true\"])",
+        ".float-action-btn, .dock-btn, .zoom-bar-btn, .cmd-item",
+        ".btn-toggle[aria-pressed=\"true\"], .rail-btn.is-active, .float-action-btn.is-active, .dock-btn[aria-pressed=\"true\"], .zoom-bar-btn[aria-pressed=\"true\"], .trace-step-btn[aria-current=\"step\"], .cmd-item.is-highlighted",
+        ".drawer-close-btn",
+        ".drawer-close-btn .ui-icon",
+        ".drawer-close-btn:hover:not(:disabled)",
+        ".float-pill",
+        ".coverage-pills",
+        ".metric-pill",
+        ".metric-pill strong",
+        ".metric-pill.is-ok",
+        ".metric-pill.is-warn",
+        ".metric-pill.is-warn strong",
+        ".count-pill",
+        ".rail-btn",
+        ".rail-btn .ui-icon",
+        ".rail-btn:hover:not(:disabled, .is-active)",
+        ".ws-tab-btn",
+        ".ws-tab-btn:hover:not(:disabled)",
+        ".ws-tab-btn.is-active",
+        ".ws-tabs-3",
+        ".ws-tabs-3 .ws-tab-btn",
+        ".hero-text-action",
+        ".hero-text-action:hover:not(:disabled, [aria-disabled=\"true\"])",
+        ".site-footer",
+        ".site-footer-inner",
+        ".site-footer-left",
+        ".site-footer-mark",
+        ".site-footer-mark:hover",
+        ".site-footer-mark .brand-mark",
+        ".site-footer-copy",
+        ".site-footer-copy a",
+        ".site-footer-links, .site-footer-socials",
+        ".site-footer-links",
+        ".site-footer-link",
+        ".site-footer-link:hover",
+        ".site-footer-socials .site-footer-link",
+        ".missing-page-link",
+        ".archive-picker, .btn-inline, button.primary, .brand-link, .dock-btn, .entry-file-btn, .explorer-file-btn, .explorer-group-btn, .float-action-btn, .float-brand-link, .float-search-trigger, .header-icon-action, .header-nav-link, .hero-text-action, .missing-page-link, .preview-tab, .rail-btn, .site-footer-link, .site-footer-mark, .summary-delete-danger, .trace-step-btn, .ws-tab-btn",
+        ".brand-link, .float-action-btn, .float-brand-link, .header-icon-action, .header-nav-link, .site-footer-mark, .site-footer-socials .site-footer-link",
+        ".tok-comment",
+        ".tok-string",
+        ".tok-keyword",
+        ".tok-call",
+        ".tok-number",
+        ".tok-tag",
+        "input, select, button, .header-nav-link, .hero-text-action, .site-footer-mark, .site-footer-link"
+      ]
+    },
+    "design-system/roles.css": {
+      "layers": ["roles"],
+      "roles": [
+        "action",
+        "breadcrumb",
+        "code",
+        "field",
+        "graph",
+        "panel",
+        "preview",
+        "projects",
+        "prose",
+        "rail",
+        "shell",
+        "status",
+        "swatch",
+        "tab"
+      ],
+      "selectors": [
+        "h1, .t-display, .hero-title",
+        "h2, .t-heading, .method-title, .ds-section-title",
+        "h3, .t-title, .method-row-title, .source-panel h2, .summary-stat dd, .ds-group-title, .ds-spec-val",
+        ".t-lead, .hero-subtitle, .method-summary, .ds-lead, .ds-anchor-link",
+        "body, .t-body, .lang-matrix-item, .coverage-note, .cmd-input-row input",
+        "input, select, button, label, summary, .t-ui, .archive-picker, .hero-text-action, .float-search-trigger, .float-action-btn, .saved-projects-search input, .saved-projects-upload, .saved-projects-empty, .explorer-root-btn, .explorer-group-btn, .explorer-file-btn, .entry-file-btn, .coverage-group-summary, .coverage-gap-btn, .cmd-item, .cmd-empty, .ws-tab-btn, .dock-btn, .btn-inline, .missing-page-link, .preview-tab",
+        ".lang-matrix-item",
+        ".t-navigation, .header-nav-link, .site-footer-link, .site-footer-copy",
+        ".t-brand, .brand-wordmark-text",
+        ".t-label, .flow-label, .float-project-title, .float-project-switch, .preview-inspector-title, .preview-stage-node, .preview-tab-title, .method-step-title, .saved-projects-name, .evidence-route-symbol, .cmd-item-name, .mobile-scope-path, .ds-token-name, .ds-swatch-title, .ds-control-title, .ds-space-title",
+        ".saved-projects-name, .mobile-scope-path",
+        ".t-caption, .hero-upload-hint, .console-file .muted, .preview-chrome-crumb, .preview-canvas-hint, .preview-node-role, .preview-tab-desc, .preview-range, .preview-route, .preview-route-tag, .preview-code-path, .method-step-body, .method-proof-bar, .saved-projects-meta, .float-breadcrumbs, .float-breadcrumbs .crumb-btn, .float-breadcrumbs .crumb-current, .float-legend, .float-note, .search-kbd, .zoom-bar-value, .flow-meta, .flow .react-flow__edge-text, .explorer-count, .explorer-empty, .metric-pill, .count-pill, .entry-file-count, .summary-stat dt, .evidence-subtitle, .evidence-route, .evidence-route-tag, .evidence-route-file, .code-path-badge, .code-page-label, .cmd-section-label, .cmd-item-meta, .cmd-item-badge, .mobile-scope-bar, .mobile-scope-up, .mobile-selection-bar button, .coverage-group-items, .ds-role-meta, .ds-swatch-note, .ds-control-note, .ds-spec-label, .ds-table-head",
+        ".ws-tab-btn.is-active, .explorer-root-btn.is-active, .explorer-group-btn.is-current-group, .explorer-file-btn.is-active, .btn-toggle[aria-pressed=\"true\"], .preview-tab.is-active .preview-tab-title, .preview-edge-btn.is-selected .preview-edge-pill, .preview-code-row.is-focus .preview-code-gutter, .method-proof-line.is-focus .method-proof-num, .code-row.is-evidence-focus .code-gutter",
+        "code, .t-code, .code-view, .preview-code-table, .preview-edge-pill, .preview-route-path, .method-proof-code",
+        ".mono",
+        ".code-line, .preview-code-text, .method-proof-line code",
+        ".tok-comment",
+        ".tok-keyword",
+        ".tok-call"
+      ]
+    },
+    "design-system/tokens.css": {
+      "roles": [
+        "shell",
+        "swatch"
+      ],
+      "selectors": []
+    }
+  },
+  "geometry": {
+    "src/ui/architecture-map.tsx": {
+      "attributes": [
+        "style"
+      ],
+      "forwardedStyle": "style",
+      "purpose": "React Flow применяет вычисленную геометрию графа и переменные штриха рёбер."
+    },
+    "src/ui/project-workspace.tsx": {
+      "writes": [
+        "top"
+      ],
+      "purpose": "Полоса и правая панель начинаются под измеренной шапкой, а левая панель — под измеренной полосой инструментов."
+    },
+    "src/ui/interactive-preview.tsx": {
+      "attributes": [
+        "style"
+      ],
+      "styleKeys": [
+        "left",
+        "top"
+      ],
+      "purpose": "Координаты мини-схемы позиционируют узлы и подписи внутри SVG."
+    },
+    "app/design-system/page.tsx": {
+      "attributes": [
+        "style"
+      ],
+      "styleKeys": [
+        "background",
+        "color",
+        "width"
+      ],
+      "purpose": "Образцы применяют цвет и размеры напрямую из текущих токенов."
+    },
+    "src/ui/ds-swatch.tsx": {
+      "attributes": [
+        "style"
+      ],
+      "styleKeys": [
+        "background"
+      ],
+      "purpose": "Заливка передаётся по ключу темы и используется также при копировании."
+    },
+    "src/ui/theme-button.tsx": {
+      "attributes": [
+        "style",
+        "strokeWidth"
+      ],
+      "styleKeys": [
+        "transform"
+      ],
+      "purpose": "Геометрия пиктограммы и смещение отражают перетаскивание кнопки темы."
+    },
+    "src/ui/ui-icon.tsx": {
+      "attributes": [
+        "strokeWidth"
+      ],
+      "purpose": "Штрих задан в координатах SVG, размер цели задаёт контрол."
+    }
+  },
+  "computed": {
+    ".site-header-inner": {
+      "min-height": "layout-header-height"
+    },
+    ".header-nav-link": {
+      "font-size": "role-navigation-size"
+    },
+    ".brand-wordmark-text": {
+      "font-size": "role-brand-size",
+      "font-weight": "role-brand-weight"
+    },
+    ".brand-link .brand-mark, .float-brand-link .brand-mark": {
+      "width": "control-brand-mark",
+      "height": "control-brand-mark"
+    },
+    ".site-footer": {
+      "padding-top": "space-6",
+      "padding-bottom": "space-6"
+    },
+    ".site-footer-link, .site-footer-copy": {
+      "font-size": "role-navigation-size"
+    },
+    ".preview-pane-canvas, .flow": {
+      "background-color": "paper"
+    },
+    ".archive-picker, button.primary, .hero-text-action": {
+      "font-family": "role-ui-family",
+      "font-size": "role-ui-size",
+      "font-weight": "role-ui-weight"
+    },
+    ".rail-btn.is-active": {
+      "background-color": "surface-selected",
+      "box-shadow": "none",
+      "border-bottom-width": "0px"
+    },
+    ".float-action-btn.is-active": {
+      "background-color": "surface-selected",
+      "box-shadow": "none"
+    },
+    ".zoom-map-btn[aria-pressed=true]": {
+      "background-color": "surface-selected",
+      "box-shadow": "none"
+    },
+    ".btn-toggle[aria-pressed=true]": {
+      "background-color": "surface-selected",
+      "box-shadow": "none"
+    },
+    ".cmd-item.is-highlighted": {
+      "background-color": "surface-selected",
+      "box-shadow": "none"
+    },
+    ".cmd-input-row:focus-within": {
+      "border-bottom-color": "ink",
+      "border-bottom-width": "control-stroke"
+    },
+    ".cmd-input-row input:focus-visible": {
+      "outline-style": "none"
+    },
+    ".trace-endpoint input:focus": {
+      "outline-style": "none",
+      "border-bottom-color": "ink",
+      "border-bottom-width": "control-stroke"
+    },
+    ".trace-endpoint input, .trace-endpoint select": {
+      "border-radius": "0px",
+      "border-bottom-width": "control-stroke"
+    },
+    ".dock-btn[aria-pressed=true]": {
+      "background-color": "surface-selected",
+      "box-shadow": "none"
+    },
+    "#ds-catalog .ds-control-item > dd": {
+      "margin-inline-start": "0px"
+    },
+    ".hero-title": {
+      "color": "ink",
+      "font-size": "role-display-size"
+    },
+    ".error:not(#projects-error)": {
+      "color": "danger",
+      "background-color": "transparent",
+      "border-inline-start-width": "0px"
+    },
+    "#projects-error.error": {
+      "color": "danger",
+      "background-color": "surface-muted",
+      "border-inline-start-width": "0px"
+    },
+    ".site-footer-copy a": {
+      "text-decoration-color": "ink"
+    },
+    ".preview-edge-btn[aria-pressed=true] .preview-edge-pill": {
+      "background-color": "surface-selected",
+      "color": "ink"
+    },
+    ".code-line": {
+      "padding-inline-start": "space-3"
+    },
+    ".scope-path summary": {
+      "padding-inline-start": "space-2",
+      "background-color": "transparent"
+    },
+    ".scope-path-list": {
+      "background-color": "surface",
+      "border-top-left-radius": "radius-base"
+    },
+    ".rail-btn": {
+      "column-gap": "space-2",
+      "padding-inline-start": "space-3"
+    },
+    ".zoom-fit-btn .ui-icon": {
+      "width": "control-icon",
+      "height": "control-icon"
+    },
+    ".code-gutter": {
+      "padding-inline-end": "space-3"
+    },
+    ".tok-comment": {
+      "color": "muted"
+    },
+    ".tok-string, .tok-tag": {
+      "color": "code-string"
+    },
+    ".tok-keyword": {
+      "color": "ink"
+    },
+    ".tok-call": {
+      "color": "code-call"
+    },
+    ".tok-number": {
+      "color": "code-number"
+    },
+    ".preview-code-row.is-focus": {
+      "background-color": "surface-muted",
+      "border-inline-start-color": "ink",
+      "border-inline-start-width": "control-stroke",
+      "border-radius": "0px"
+    },
+    ".preview-source-jump": {
+      "min-height": "control-touch",
+      "font-size": "role-ui-size"
+    },
+    ".preview-source-jump .ui-icon": {
+      "width": "control-icon",
+      "height": "control-icon"
+    },
+    ".trace-steps": {
+      "border-inline-start-color": "line-strong",
+      "margin-inline-start": "space-1"
+    },
+    ".trace-step-btn[aria-current=step]": {
+      "background-color": "surface-selected"
+    },
+    ".method-proof-line.is-focus": {
+      "background-color": "surface-muted"
+    },
+    ".method-proof": {
+      "background-color": "surface"
+    },
+    "button.header-icon-action": {
+      "border-radius": "radius-base"
+    },
+    ".float-action-btn[data-download]": {
+      "border-radius": "radius-base",
+      "text-decoration-line": "none"
+    },
+    ".float-action-btn[data-download] .ui-icon": {
+      "width": "control-icon",
+      "height": "control-icon"
+    },
+    ".ws-tab-btn.is-active": {
+      "background-color": "transparent",
+      "border-bottom-color": "ink",
+      "border-bottom-width": "control-stroke",
+      "border-bottom-left-radius": "0px",
+      "border-bottom-right-radius": "0px",
+      "box-shadow": "none"
+    },
+    ".preview-frame, .preview-chrome": {
+      "background-color": "surface"
+    },
+    ".summary-delete-danger": {
+      "color": "danger"
+    },
+    ".flow-node-box:not([data-active]) .flow-node-icon": {
+      "background-color": "surface-muted",
+      "color": "ink"
+    }
+  },
+  "semanticTargets": {
+    ".ds-control-demo input": {
+      "role": "field",
+      "purpose": "Справочник показывает общий нативный input."
+    },
+    ".dock-btn[aria-pressed=true]": {
+      "role": "action",
+      "purpose": "Текстовый переключатель узлов использует активную заливку и радиус кнопки."
+    },
+    ".react-flow__minimap-svg": {
+      "role": "graph",
+      "purpose": "React Flow отрисовывает интерактивный SVG мини-карты."
+    },
+    "#ws-inspector [role=status]": {
+      "role": "status",
+      "purpose": "Сообщение о загрузке доказательства помечено нативной ролью status."
+    }
+  },
+  "checks": {
+    "home": {
+      "route": "/",
+      "routeFile": "app/page.tsx",
+      "name": "Главная",
+      "states": {
+        "initial": {
+          "name": "Оболочка и загрузка ZIP",
+          "targets": {
+            ".site-header": "shell",
+            ".site-header-inner": "shell",
+            ".brand-link": "shell",
+            ".brand-link .brand-mark": "shell",
+            ".brand-wordmark-text": "shell",
+            ".header-nav-link": "shell",
+            ".theme-toggle": "shell",
+            ".hero-title": "prose",
+            ".site-footer": "prose",
+            ".site-footer-copy": "prose",
+            ".site-footer-copy a": "prose",
+            ".site-footer-link": "prose",
+            ".archive-picker": "action",
+            "#saved.header-icon-action": "shell",
+            "#upload-archive .hero-text-action": "action"
+          }
+        },
+        "projects-error": {
+          "name": "Ошибка открытия проектов в шапке",
+          "targets": {
+            "#projects-error.error": "status",
+            "#saved.header-icon-action": "shell"
+          }
+        },
+        "projects-upload-error": {
+          "name": "Ошибка открытия проектов у загрузки ZIP",
+          "targets": {
+            "#projects-upload-error.error": "status",
+            "#upload-archive .hero-text-action[aria-describedby='projects-upload-error']": "action"
+          }
+        },
+        "prepare": {
+          "name": "Подготовка ZIP",
+          "targets": {
+            "#prepare-zip.method-section": "prose",
+            "#prepare-zip .method-title": "prose",
+            ".zip-rules": "prose",
+            ".zip-rule": "prose",
+            ".zip-figure": "preview",
+            ".zip-assembly": "preview",
+            ".zip-file[data-zip-anchor]": "code",
+            ".zip-file code": "code"
+          }
+        },
+        "selected": {
+          "name": "ZIP выбран",
+          "targets": {
+            ".archive-picker": "action",
+            ".console-actions .primary": "action",
+            ".console-actions .hero-text-action": "action",
+            ".console-file": "status"
+          }
+        },
+        "uploading": {
+          "name": "Загрузка ZIP",
+          "targets": {
+            ".console-submit[disabled]": "action"
+          }
+        },
+        "error": {
+          "name": "Ошибка ZIP",
+          "targets": {
+            "#archive-error.error": "status"
+          }
+        },
+        "demo-import": {
+          "name": "Демо импортов модулей",
+          "targets": {
+            ".preview-frame": "preview",
+            ".preview-chrome": "preview",
+            ".preview-pane-canvas": "preview",
+            ".preview-tab": "preview",
+            ".preview-tab.is-active": "preview",
+            ".preview-stage-node": "preview",
+            ".preview-edge-btn[aria-pressed=true]": "preview",
+            ".preview-edge-btn[aria-pressed=true] .preview-edge-pill": "preview",
+            ".preview-code-row": "code",
+            ".preview-code-gutter": "code",
+            ".preview-code-text": "code",
+            ".preview-code-row.is-focus": "code"
+          }
+        },
+        "demo-ast": {
+          "name": "Демо схемы SQLite",
+          "targets": {
+            ".preview-tab": "preview",
+            ".preview-tab.is-active": "preview",
+            ".preview-stage-node": "preview",
+            ".preview-edge-btn[aria-pressed=true]": "preview",
+            ".preview-edge-btn[aria-pressed=true] .preview-edge-pill": "preview",
+            ".preview-code-row": "code",
+            ".preview-code-gutter": "code",
+            ".preview-code-text": "code",
+            ".preview-code-row.is-focus": "code"
+          }
+        },
+        "demo-proof": {
+          "name": "Демо API и экспорта .md",
+          "targets": {
+            ".preview-tab": "preview",
+            ".preview-tab.is-active": "preview",
+            ".preview-stage-node": "preview",
+            ".preview-edge-btn[aria-pressed=true]": "preview",
+            ".preview-edge-btn[aria-pressed=true] .preview-edge-pill": "preview",
+            ".preview-code-row": "code",
+            ".preview-code-gutter": "code",
+            ".preview-code-text": "code",
+            ".preview-code-row.is-focus": "code"
+          }
+        },
+        "demo-mobile-source": {
+          "name": "Переход к строке на узком экране",
+          "targets": {
+            ".preview-compact-line": "code",
+            ".preview-source-jump": "preview",
+            ".preview-source-jump .ui-icon": "shell",
+            ".preview-code-row.is-focus": "code"
+          }
+        },
+        "motion-preview": {
+          "name": "Автоматическая смена сцен карты",
+          "targets": {
+            ".preview-tab.is-active": "preview",
+            ".preview-code-row.is-focus": "code"
+          }
+        },
+        "motion-method": {
+          "name": "Автоматическая смена этапа разбора",
+          "targets": {
+            ".method-step[aria-pressed=true]": "preview",
+            ".method-proof-code .is-focus": "code"
+          }
+        },
+        "motion-zip": {
+          "name": "Появление дерева подготовки архива",
+          "targets": {
+            ".zip-transfer": "preview",
+            ".zip-files[data-zip-side=archive] .zip-file": "code"
+          }
+        },
+        "theme": {
+          "name": "Переключение темы",
+          "targets": {
+            ".theme-toggle": "shell"
+          }
+        },
+        "method": {
+          "name": "Как устроен анализатор",
+          "targets": {
+            ".method-bento": "prose",
+            ".method-step": "preview",
+            ".method-proof": "preview",
+            ".method-proof-line code": "code",
+            ".method-proof-code .is-focus": "code",
+            ".lang-matrix-item": "prose"
+          }
+        }
+      }
+    },
+    "reference": {
+      "route": "/design-system",
+      "routeFile": "app/design-system/page.tsx",
+      "name": "Справочник",
+      "states": {
+        "initial": {
+          "name": "Палитра, размеры и образцы",
+          "targets": {
+            ".site-header": "shell",
+            ".site-header-inner": "shell",
+            ".site-footer": "prose",
+            ".site-footer-copy": "prose",
+            ".ds-swatch-fill": "swatch",
+            ".ds-control-demo .rail-btn": "rail",
+            ".ds-control-demo .ws-tab-btn.is-active": "tab",
+            ".ds-control-demo .primary": "action",
+            ".ds-control-demo input": "field",
+            ".ds-role-sample": "prose",
+            ".brand-link": "shell",
+            ".brand-wordmark-text": "shell",
+            ".theme-toggle": "shell",
+            ".site-footer-copy a": "prose",
+            ".ds-swatch-btn": "swatch"
+          }
+        },
+        "appearance": {
+          "name": "Ошибка загрузки и единый радиус",
+          "targets": {
+            "#ds-controls .error": "status",
+            ".ds-radius-shape": "swatch"
+          }
+        },
+        "catalog": {
+          "name": "Каталог ролей",
+          "targets": {
+            "#ds-catalog .ds-control-item > dd.muted, #ds-catalog .ds-control-item > dd.mono": "prose"
+          }
+        },
+        "prepare-link": {
+          "name": "Переход из справочника к подготовке ZIP",
+          "targets": {
+            ".header-nav-link[href='/#prepare-zip']": "shell"
+          }
+        },
+        "focus": {
+          "name": "Фокус инструментов карты",
+          "targets": {
+            ".ds-control-demo .rail-btn:focus-visible": "rail"
+          }
+        }
+      }
+    },
+    "empty-workspace": {
+      "route": "/projects",
+      "routeFile": "app/projects/page.tsx",
+      "name": "Пустая карта",
+      "states": {
+        "initial": {
+          "name": "Карта без проектов",
+          "targets": {
+            ".canvas-topbar": "shell",
+            ".float-brand-link": "shell",
+            ".theme-toggle": "shell",
+            ".archive-picker": "action",
+            "#archive-hint.hero-upload-hint": "prose",
+            ".canvas-empty": "graph"
+          }
+        },
+        "selected": {
+          "name": "ZIP выбран",
+          "targets": {
+            ".archive-picker": "action",
+            ".console-file": "status"
+          }
+        },
+        "uploading": {
+          "name": "Загрузка ZIP",
+          "targets": {
+            ".console-submit[disabled]": "action"
+          }
+        },
+        "error": {
+          "name": "Ошибка ZIP",
+          "targets": {
+            "#archive-error.error": "status"
+          }
+        }
+      }
+    },
+    "workspace": {
+      "route": "/projects/[projectId]",
+      "routeFile": "app/projects/[projectId]/page.tsx",
+      "name": "Карта проекта",
+      "states": {
+        "overview": {
+          "name": "Обзор проекта",
+          "targets": {
+            ".canvas-topbar": "shell",
+            ".float-brand-link": "shell",
+            ".float-brand-link .brand-mark": "shell",
+            ".float-project-switch": "shell",
+            ".float-project-switch .ui-icon": "shell",
+            ".float-action-btn[data-download]": "shell",
+            ".float-action-btn[data-download] .ui-icon": "shell",
+            ".theme-toggle": "shell",
+            ".flow": "graph",
+            ".flow-node-box": "graph",
+            ".flow-node-box .flow-node-icon": "graph"
+          }
+        },
+        "folder": {
+          "name": "Папка и короткие крошки",
+          "targets": {
+            ".flow-node-box": "graph",
+            ".flow-node-box .flow-node-icon": "graph",
+            ".crumb-current[aria-current=location]": "breadcrumb",
+            ".float-breadcrumbs .crumb-btn": "breadcrumb"
+          }
+        },
+        "path": {
+          "name": "Раскрытый полный путь",
+          "targets": {
+            ".scope-path[open] summary": "breadcrumb",
+            ".scope-path[open] .scope-path-list": "panel",
+            ".scope-path[open] .scope-path-list .crumb-btn": "breadcrumb"
+          }
+        },
+        "file": {
+          "name": "Исходник файла",
+          "targets": {
+            "[data-evidence-code] .code-row": "code",
+            ".flow-node-box": "graph",
+            ".flow-node-box .flow-node-icon": "graph",
+            "[data-evidence-code] .code-gutter": "code",
+            "[data-evidence-code] .code-line": "code"
+          }
+        },
+        "wrap": {
+          "name": "Перенос длинной строки",
+          "targets": {
+            ".btn-toggle[aria-pressed=true]": "action",
+            "[data-evidence-code].code-view-wrap .code-row": "code",
+            "[data-evidence-code] .code-row": "code",
+            "[data-evidence-code] .code-gutter": "code",
+            "[data-evidence-code] .code-line": "code"
+          }
+        },
+        "nowrap": {
+          "name": "Строка без переноса",
+          "targets": {
+            "[data-evidence-code]:not(.code-view-wrap) .code-row": "code",
+            "[data-evidence-code] .code-row": "code",
+            "[data-evidence-code] .code-gutter": "code",
+            "[data-evidence-code] .code-line": "code"
+          }
+        },
+        "next-page": {
+          "name": "Следующая страница исходника",
+          "targets": {
+            "[data-evidence-code] .code-row": "code",
+            "[data-evidence-code] .code-gutter": "code",
+            "[data-evidence-code] .code-line": "code",
+            ".code-page-label": "code"
+          }
+        },
+        "symbol": {
+          "name": "Выбранный символ",
+          "targets": {
+            ".flow-node-box[data-active=true]": "graph",
+            ".flow-node-box .flow-node-icon": "graph",
+            "[data-evidence-code] .code-row": "code",
+            "[data-evidence-code] .code-gutter": "code",
+            "[data-evidence-code] .code-line": "code"
+          }
+        },
+        "edge": {
+          "name": "Выбранная связь и её доказательство",
+          "targets": {
+            ".react-flow__edge.is-inspected": "graph",
+            "[data-evidence-code] .is-evidence-focus": "code",
+            "[data-evidence-code] .code-row": "code",
+            "[data-evidence-code] .code-gutter": "code",
+            "[data-evidence-code] .code-line": "code"
+          }
+        },
+        "search": {
+          "name": "Поиск по снимку",
+          "targets": {
+            ".cmd-palette": "panel",
+            ".cmd-item": "panel",
+            ".cmd-input-row:focus-within": "field",
+            ".cmd-input-row input:focus-visible": "field"
+          }
+        },
+        "isolated": {
+          "name": "Показ узлов без связей",
+          "targets": {
+            ".dock-btn[aria-pressed=true]": "action"
+          }
+        },
+        "search-empty": {
+          "name": "Пустой результат поиска",
+          "targets": {
+            ".cmd-palette": "panel"
+          }
+        },
+        "tools": {
+          "name": "Инструменты внутри карты",
+          "targets": {
+            "#ws-map .canvas-tools": "rail",
+            "#ws-map .canvas-tools .rail-btn": "rail"
+          }
+        },
+        "explorer": {
+          "name": "Проводник",
+          "targets": {
+            "#ws-map .rail-btn.is-active": "rail",
+            ".explorer-group-btn": "panel",
+            "#ws-sidebar.float-drawer": "panel",
+            ".explorer-group-btn .explorer-group-name": "panel"
+          }
+        },
+        "explorer-files": {
+          "name": "Файлы раскрытой папки проводника",
+          "targets": {
+            "#ws-sidebar .explorer-file-btn": "panel"
+          }
+        },
+        "coverage": {
+          "name": "Охват анализа",
+          "targets": {
+            "#panel-coverage.drawer-body": "panel"
+          }
+        },
+        "trace": {
+          "name": "Поиск пути",
+          "targets": {
+            "#panel-trace .trace-endpoint input, #panel-trace .trace-endpoint select": "field",
+            ".trace-endpoint input:focus": "field"
+          }
+        },
+        "trace-result": {
+          "name": "Найденный путь",
+          "targets": {
+            ".trace-steps": "panel",
+            "#panel-trace .trace-step-btn": "panel"
+          }
+        },
+        "trace-selected": {
+          "name": "Выбранный шаг пути",
+          "targets": {
+            ".trace-step-btn[aria-current=step]": "panel",
+            ".react-flow__edge.is-inspected": "graph",
+            "[data-evidence-code] .code-row.is-evidence-focus": "code"
+          }
+        },
+        "minimap": {
+          "name": "Навигация по мини-карте",
+          "targets": {
+            ".react-flow__minimap-svg": "graph",
+            ".zoom-map-btn[aria-pressed=true]": "graph",
+            ".zoom-fit-btn": "graph",
+            ".zoom-fit-btn .ui-icon": "shell"
+          }
+        },
+        "summary": {
+          "name": "Сводка и удаление проекта",
+          "targets": {
+            "#ws-inspector.float-drawer": "panel",
+            ".summary-snapshot": "panel",
+            ".summary-snapshot dd": "panel",
+            ".summary-delete-danger": "status",
+            ".float-action-btn.is-active": "shell"
+          }
+        },
+        "projects": {
+          "name": "Смена проекта",
+          "targets": {
+            ".workspace-projects:not([hidden])": "projects",
+            "#workspace-projects .saved-projects-row": "projects",
+            "#workspace-projects .saved-projects-row[aria-current=page]": "projects",
+            "#workspace-projects .saved-projects-upload": "projects"
+          }
+        },
+        "projects-upload": {
+          "name": "ZIP выбран в меню карты",
+          "targets": {
+            "#workspace-projects .console-file": "status",
+            "#workspace-projects .console-submit": "action",
+            "#workspace-projects .hero-text-action": "action"
+          }
+        },
+        "projects-1": {
+          "name": "Один сохранённый проект",
+          "targets": {
+            "#workspace-projects .saved-projects-row": "projects",
+            "#workspace-projects .saved-projects-meta": "projects"
+          }
+        },
+        "projects-2": {
+          "name": "Два сохранённых проекта",
+          "targets": {
+            "#workspace-projects .saved-projects-row": "projects",
+            "#workspace-projects .saved-projects-meta": "projects"
+          }
+        },
+        "projects-5": {
+          "name": "Пять сохранённых проектов",
+          "targets": {
+            "#workspace-projects .saved-projects-row": "projects"
+          }
+        },
+        "projects-6": {
+          "name": "Фильтрация шести и более проектов",
+          "targets": {
+            "#workspace-projects .saved-projects-row": "projects",
+            "#workspace-projects .saved-projects-meta": "projects",
+            "#workspace-projects .saved-projects-search input": "field"
+          }
+        },
+        "inspector-empty": {
+          "name": "Нет читаемого исходника",
+          "targets": {
+            "#ws-inspector.float-drawer": "panel"
+          }
+        },
+        "inspector-loading": {
+          "name": "Загрузка доказательства",
+          "targets": {
+            "#ws-inspector [role=status]": "status"
+          }
+        },
+        "inspector-error": {
+          "name": "Ошибка получения доказательства",
+          "targets": {
+            "#ws-inspector .error": "status"
+          }
+        },
+        "mobile": {
+          "name": "Мобильная карта и нижняя панель",
+          "targets": {
+            ".float-action-btn[data-download]": "shell",
+            ".float-action-btn[data-download] .ui-icon": "shell",
+            ".mobile-workspace-tabs .ws-tab-btn": "tab",
+            ".zoom-fit-btn": "graph"
+          }
+        },
+        "path-closed": {
+          "name": "Свёрнутый полный путь",
+          "targets": {
+            ".scope-path:not([open]) summary": "breadcrumb"
+          }
+        },
+        "graph-hover": {
+          "name": "Устойчивая подсветка связей узла",
+          "targets": {
+            ".flow-node-box[data-hover-dimmed]": "graph",
+            ".react-flow__edge:has(> g[data-hover-dimmed])": "graph"
+          }
+        },
+        "path-hover": {
+          "name": "Наведение на раскрытие",
+          "targets": {
+            ".scope-path summary:hover": "breadcrumb"
+          }
+        },
+        "path-focus": {
+          "name": "Фокус раскрытия с клавиатуры",
+          "targets": {
+            ".scope-path summary:focus-visible": "breadcrumb"
+          }
+        },
+        "explorer-closed": {
+          "name": "Закрытый проводник",
+          "targets": {
+            ".canvas-tools .rail-btn[aria-expanded=false]": "rail"
+          }
+        },
+        "minimap-breakpoints": {
+          "name": "Пороги мини-карты и раскладки",
+          "targets": {
+            ".canvas-workspace": "shell"
+          }
+        },
+        "mobile-explorer": {
+          "name": "Мобильный проводник",
+          "targets": {
+            "#ws-sidebar.float-drawer": "panel",
+            ".ws-tab-btn[aria-selected=true]": "tab"
+          }
+        },
+        "mobile-inspector": {
+          "name": "Мобильный код и сводка",
+          "targets": {
+            "#ws-inspector.float-drawer": "panel",
+            ".ws-tab-btn[aria-selected=true]": "tab"
+          }
+        },
+        "brand-hover": {
+          "name": "Наведение на логотип карты",
+          "targets": {
+            ".float-brand-link:hover": "shell"
+          }
+        },
+        "switch-hover": {
+          "name": "Наведение на переключатель проекта",
+          "targets": {
+            ".float-project-switch:hover": "shell"
+          }
+        },
+        "explorer-hover": {
+          "name": "Наведение на строку проводника",
+          "targets": {
+            ".explorer-group-btn:hover": "panel"
+          }
+        },
+        "code-hover": {
+          "name": "Наведение на строку исходника",
+          "targets": {
+            "[data-evidence-code] .code-row:hover": "code"
+          }
+        }
+      }
+    },
+    "missing": {
+      "route": "404",
+      "routeFile": "app/not-found.tsx",
+      "name": "Страница 404",
+      "states": {
+        "path": {
+          "name": "Неизвестный адрес",
+          "targets": {
+            ".site-header": "shell",
+            ".brand-link": "shell",
+            ".theme-toggle": "shell",
+            ".missing-page-link": "prose"
+          }
+        },
+        "project": {
+          "name": "Отсутствующий проект",
+          "targets": {
+            ".site-header": "shell",
+            ".brand-link": "shell",
+            ".theme-toggle": "shell",
+            ".missing-page-link": "prose"
+          }
+        }
+      }
+    }
+  }
+}

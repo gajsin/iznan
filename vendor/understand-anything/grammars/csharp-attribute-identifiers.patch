@@ -1,0 +1,28 @@
+--- a/grammar.js
++++ b/grammar.js
+@@ -46,2 +46,4 @@
+   conflicts: $ => [
++    [$.global_attribute, $._reserved_identifier],
++    [$.attribute_target_specifier, $._reserved_identifier],
+     [$._simple_name, $.generic_name],
+@@ -62,5 +64,5 @@
+     [$.type, $.nullable_type],
+-    [$.type, $.nullable_type, $.array_creation_expression],
++    [$.nullable_type, $.array_creation_expression],
+     [$.type, $._array_base_type],
+-    [$.type, $._array_base_type, $.array_creation_expression],
++    [$._array_base_type, $.array_creation_expression],
+     [$.type, $.array_creation_expression],
+@@ -1688,4 +1690,6 @@
+       field('type', $.type),
+-      field('arguments', optional($.argument_list)),
+-      field('initializer', optional($.initializer_expression)),
++      choice(
++        seq(field('arguments', $.argument_list), optional(field('initializer', $.initializer_expression))),
++        field('initializer', $.initializer_expression),
++      ),
+     )),
+@@ -1989,2 +1993,3 @@
+     _reserved_identifier: _ => choice(
++      'type', 'typevar', 'method', 'field', 'param', 'property', 'assembly', 'module',
+       'alias',

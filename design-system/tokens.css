@@ -1,0 +1,166 @@
+/* Generated from design-system/tokens.json. Do not edit directly. */
+
+@font-face {
+  font-family: "IZNAN Sans";
+  src: url("/fonts/Onest-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IZNAN Mono";
+  src: url("/fonts/MartianMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --surface: #fafafa;
+  --surface-muted: #f2f2f2;
+  --surface-selected: #e6e6e6;
+  --ink: #111111;
+  --muted: #595959;
+  --line: #e4e4e4;
+  --line-strong: #8c8c8c;
+  --danger: #992626;
+  --backdrop: color-mix(in srgb, #111111 38%, transparent);
+  --code-call: #2c5599;
+  --code-number: #8a5216;
+  --code-string: #1f6b5c;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5.5 8 4.5 4 4.5-4' stroke='%23595959' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-md: 0 10px 28px -12px #11111126, 0 2px 6px -2px #11111112;
+  --shadow-lg: 0 20px 50px -24px #11111128;
+
+  --font-sans: "IZNAN Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IZNAN Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --weight-medium: 480;
+  --weight-semibold: 550;
+  --weight-bold: 660;
+
+  --role-display-family: var(--font-sans);
+  --role-display-size: clamp(2.4rem, 4.2vw, 3.5rem);
+  --role-display-line: 1.04;
+  --role-display-weight: 550;
+  --role-display-tracking: -0.03em;
+  --role-heading-family: var(--font-sans);
+  --role-heading-size: clamp(1.75rem, 3vw, 2.5rem);
+  --role-heading-line: 1.08;
+  --role-heading-weight: 550;
+  --role-heading-tracking: -0.025em;
+  --role-title-family: var(--font-sans);
+  --role-title-size: 1.0625rem;
+  --role-title-line: 1.42;
+  --role-title-weight: 550;
+  --role-title-tracking: -0.005em;
+  --role-lead-family: var(--font-sans);
+  --role-lead-size: 1.0625rem;
+  --role-lead-line: 1.55;
+  --role-lead-weight: 400;
+  --role-lead-tracking: 0.005em;
+  --role-body-family: var(--font-sans);
+  --role-body-size: 0.9375rem;
+  --role-body-line: 1.56;
+  --role-body-weight: 400;
+  --role-body-tracking: 0;
+  --role-ui-family: var(--font-sans);
+  --role-ui-size: 0.84rem;
+  --role-ui-line: 1.35;
+  --role-ui-weight: 480;
+  --role-ui-tracking: 0;
+  --role-navigation-family: var(--font-sans);
+  --role-navigation-size: 0.875rem;
+  --role-navigation-line: 1.35;
+  --role-navigation-weight: 480;
+  --role-navigation-tracking: 0;
+  --role-brand-family: var(--font-sans);
+  --role-brand-size: 1rem;
+  --role-brand-line: 1.28;
+  --role-brand-weight: 550;
+  --role-brand-tracking: 0;
+  --role-label-family: var(--font-sans);
+  --role-label-size: 0.8125rem;
+  --role-label-line: 1.28;
+  --role-label-weight: 550;
+  --role-label-tracking: 0;
+  --role-caption-family: var(--font-sans);
+  --role-caption-size: 0.75rem;
+  --role-caption-line: 1.35;
+  --role-caption-weight: 480;
+  --role-caption-tracking: 0.015em;
+  --role-code-family: var(--font-mono);
+  --role-code-size: 0.75rem;
+  --role-code-line: 1.6;
+  --role-code-weight: 400;
+  --role-code-tracking: 0;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 64px;
+  --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  --radius-base: 4px;
+
+  --control-sm: 32px;
+  --control-compact: 36px;
+  --control-md: 40px;
+  --control-icon: 16px;
+  --control-brand-mark: 24px;
+  --control-footer-mark: 20px;
+  --control-stroke: 2px;
+  --control-touch: 44px;
+  --control-graph-edge: 1.35px;
+  --control-graph-edge-active: 3px;
+  --control-preview-edge: 1.2px;
+  --control-preview-edge-active: 1.8px;
+
+  --layout-container: 1080px;
+  --layout-header-height: 56px;
+  --layout-drawer-right: 410px;
+  --layout-preview-height: 448px;
+  --layout-method-code-height: 264px;
+  --layout-upload-width: 640px;
+  --layout-canvas-grid-size: 20px 20px;
+  --layout-map-node-width: 232px;
+  --layout-map-node-compact-width: 176px;
+  --layout-map-node-height: 54px;
+  --layout-map-rank-gap: 84px;
+  --layout-map-rank-compact-gap: 72px;
+  --layout-map-node-gap: 34px;
+  --layout-map-node-compact-gap: 28px;
+
+  --motion-fast: 100ms;
+  --motion-base: 120ms;
+  --motion-reveal: 200ms;
+  --motion-scene: 12900ms;
+  --motion-scene-short: 16000ms;
+  --motion-ease: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #050505;
+  --surface: #0b0b0b;
+  --surface-muted: #141414;
+  --surface-selected: #262626;
+  --ink: #f5f5f5;
+  --muted: #9a9a9a;
+  --line: #1f1f1f;
+  --line-strong: #5c5c5c;
+  --danger: #ff6257;
+  --backdrop: color-mix(in srgb, #000000 68%, transparent);
+  --code-call: #8fb3e8;
+  --code-number: #d9b07a;
+  --code-string: #7ec4b4;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5.5 8 4.5 4 4.5-4' stroke='%239a9a9a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-md: 0 14px 32px -12px #000c, 0 2px 8px -2px #0009;
+  --shadow-lg: 0 24px 60px -20px #000e;
+}

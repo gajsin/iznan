@@ -1,0 +1,26 @@
+--- a/common/define-grammar.js
++++ b/common/define-grammar.js
+@@ -79,3 +79,4 @@
+       // This appears to be necessary to parse a parenthesized class expression
+       [$.class],
++      [$._type_query_member_expression_in_type_annotation],
+ 
+@@ -702,4 +703,5 @@
+           $.private_property_identifier,
+           alias($.identifier, $.property_identifier),
+         )),
++        optional($.type_arguments),
+       ),
+@@ -727,5 +729,3 @@
+         $.constructor_type,
+         $.infer_type,
+-        prec(-1, alias($._type_query_member_expression_in_type_annotation, $.member_expression)),
+-        prec(-1, alias($._type_query_call_expression_in_type_annotation, $.call_expression)),
+       ),
+@@ -782,4 +782,6 @@
+         $.intersection_type,
+         $.union_type,
+         'const',
++        prec(-1, alias($._type_query_member_expression_in_type_annotation, $.member_expression)),
++        prec(-1, alias($._type_query_call_expression_in_type_annotation, $.call_expression)),
+       ),
